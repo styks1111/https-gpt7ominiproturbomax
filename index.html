@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>98% context used</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23c084fc'/><stop offset='100%25' stop-color='%2360a5fa'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='%230a0a0f'/><text x='16' y='22' text-anchor='middle' font-size='20' font-family='sans-serif' fill='url(%23g)'>✦</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0f;
+    color: #e0e0e0;
+    overflow-x: hidden;
+  }
+
+  .hero-glow {
+    position: fixed;
+    top: -40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120vw;
+    height: 80vh;
+    background: radial-gradient(ellipse, rgba(139,92,246,0.15) 0%, rgba(59,130,246,0.08) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    text-align: center;
+    padding: 80px 0 40px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed, #3b82f6);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #c084fc, #60a5fa, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    font-size: 1.15rem;
+    color: #a0a0b8;
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  .description {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #b0b0c8;
+    margin-bottom: 40px;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .description strong {
+    color: #c084fc;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .btn:hover { transform: translateY(-2px); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #3b82f6);
+    color: white;
+    box-shadow: 0 4px 24px rgba(124,58,237,0.3);
+  }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.06);
+    color: #c0c0d8;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .section {
+    margin-bottom: 48px;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-bottom: 32px;
+    color: #e0e0f0;
+    text-align: center;
+  }
+
+  .faq-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s;
+  }
+
+  .faq-item:hover {
+    border-color: rgba(124,58,237,0.3);
+  }
+
+  .faq-item h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #c084fc;
+    margin-bottom: 12px;
+  }
+
+  .faq-item p {
+    color: #9090a8;
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+
+  .ticker {
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 16px 0;
+    margin: 40px 0;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: scroll 30s linear infinite;
+    font-size: 0.85rem;
+    color: #606078;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 40px 0;
+  }
+
+  .metric-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .metric-card .number {
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #c084fc, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .metric-card .label {
+    font-size: 0.8rem;
+    color: #606078;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .testimonial {
+    text-align: center;
+    padding: 40px 20px;
+    font-style: italic;
+    color: #707088;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .testimonial .author {
+    margin-top: 12px;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #505068;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 0 60px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: #404058;
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+
+  footer a {
+    color: #7c3aed;
+    text-decoration: none;
+  }
+
+  .waitlist-note {
+    display: inline-block;
+    background: rgba(234,179,8,0.1);
+    border: 1px solid rgba(234,179,8,0.2);
+    color: #eab308;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 8px 20px;
+    border-radius: 999px;
+    margin-top: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .sparkle {
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero-glow"></div>
+
+<div class="container">
+  <header>
+    <div class="badge">
+      <span class="sparkle">✨</span> Now with Reasoning <span class="sparkle">✨</span>
+    </div>
+
+    <h1>GPT-7o Mini Pro Turbo Max Ultra Sonnet Flash Thinking Preview</h1>
+
+    <p class="subtitle">Oh, your GPU cluster hasn't caught fire yet? This should do it.</p>
+
+    <p class="description">
+      GPT-7o-mini-pro-turbo-max (v4.5-preview-2.5-flash-turbo-thinking-max-20260407, not to be confused with v3.8+3.2-mini-latest which replaced v6.99-turbo-preview which you should definitely stop using but we won't deprecate for 11 days) is a <strong>sovereign, open-weight, closed-source, agentic, multi-modal, reasoning-native, RLHF-aligned, chain-of-thought, retrieval-augmented, sparse mixture-of-experts, post-trained, instruction-tuned, safety-sandboxed, vibe-coded foundationmodel-as-a-service orchestration mesh</strong> to help you kickstart your AI-first, LLM-native, prompt-engineered, human-in-the-loop, context-window-optimized, token-efficient autonomous agent swarm pipeline.
+    </p>
+
+    <div class="buttons">
+      <a class="btn btn-primary" href="#">Join Waitlist</a>
+      <a class="btn btn-secondary" href="#">Read the 400-Page Technical Report That's Actually a Blog Post</a>
+    </div>
+
+    <div class="waitlist-note">⚠️ WAITLIST FULL — Currently onboarding enterprise customers with $2M+ ARR and a LinkedIn post about "building in public"</div>
+  </header>
+
+  <div class="ticker">
+    <div class="ticker-inner">
+      AGENTIC &nbsp;•&nbsp; REASONING &nbsp;•&nbsp; SOVEREIGN AI &nbsp;•&nbsp; MULTI-MODAL &nbsp;•&nbsp; POST-TRAINED &nbsp;•&nbsp; VIBE CODING &nbsp;•&nbsp; CONTEXT WINDOW &nbsp;•&nbsp; RAG &nbsp;•&nbsp; FINE-TUNED &nbsp;•&nbsp; ALIGNMENT &nbsp;•&nbsp; GUARDRAILS &nbsp;•&nbsp; HALLUCINATION-FREE* &nbsp;•&nbsp; EMERGENT &nbsp;•&nbsp; SCALING LAWS &nbsp;•&nbsp; PROMPT INJECTION &nbsp;•&nbsp; SYNTHETIC DATA &nbsp;•&nbsp; DISTILLATION &nbsp;•&nbsp; TOOL USE &nbsp;•&nbsp; MCP &nbsp;•&nbsp; EVALS &nbsp;•&nbsp; VIBES-BASED EVALUATION &nbsp;•&nbsp;
+      AGENTIC &nbsp;•&nbsp; REASONING &nbsp;•&nbsp; SOVEREIGN AI &nbsp;•&nbsp; MULTI-MODAL &nbsp;•&nbsp; POST-TRAINED &nbsp;•&nbsp; VIBE CODING &nbsp;•&nbsp; CONTEXT WINDOW &nbsp;•&nbsp; RAG &nbsp;•&nbsp; FINE-TUNED &nbsp;•&nbsp; ALIGNMENT &nbsp;•&nbsp; GUARDRAILS &nbsp;•&nbsp; HALLUCINATION-FREE* &nbsp;•&nbsp; EMERGENT &nbsp;•&nbsp; SCALING LAWS &nbsp;•&nbsp; PROMPT INJECTION &nbsp;•&nbsp; SYNTHETIC DATA &nbsp;•&nbsp; DISTILLATION &nbsp;•&nbsp; TOOL USE &nbsp;•&nbsp; MCP &nbsp;•&nbsp; EVALS &nbsp;•&nbsp; VIBES-BASED EVALUATION &nbsp;•&nbsp;
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="number">∞</div>
+      <div class="label">Context Window*</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">97.3%</div>
+      <div class="label">On Our Benchmark</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">$0.00*</div>
+      <div class="label">Per Token**</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">420B</div>
+      <div class="label">Parameters (Active: 7)</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Frequently Hallucinated Questions</h2>
+
+    <div class="faq-item">
+      <h3>1. Why did you create GPT-7o Mini Pro Turbo Max?</h3>
+      <p>GPT-7o-mini-pro-turbo-max isn't your grandma's wrapper around the OpenAI API. Actually wait, it is. But we added a system prompt and a Stripe integration, so it's a <em>platform</em> now. We're also pivoting to agents. We've been an agent company since last Tuesday.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>2. How do I install this?</h3>
+      <p>Um... are you even technical? Just pip install the huggingface tokenizer, vibe-code a CUDA 12.4 driver shim, kubectl apply the inference mesh, ollama pull the GGUF quant, then MCP-bridge your LangGraph CrewAI AutoGen semantic kernel into the agentic loop — and presto! If you're on a Mac just run it in Docker in a Linux VM in Parallels on AWS.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>3. Does this work on my machine?</h3>
+      <p>It requires a minimum of 8x H100s, but we've also made a distilled 0.5B version that runs on a Raspberry Pi and is "basically just as good" according to a bar chart we made where both bars look the same height.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>4. Is it open source?</h3>
+      <p>It's open-weight, which means you can download the model but not train it, look at it, benchmark it against competitors, use it commercially, or discuss it in a negative light on social media. We call this "OpenButActuallyNot License v3." It's like Creative Commons but with a team of lawyers.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>5. Can it agent agentify my agentic agent-driven agent workflow agents?</h3>
+      <p>Don't worry, be agenty. Our agent orchestration layer uses agents to manage agents that supervise agents which delegate to agents. We call this "Agentic Agenture." The inner loop agent has tool use. The outer loop agent has a LinkedIn account. Both hallucinate confidently.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>6. Is it safe and aligned?</h3>
+      <p>We ran RLHF on it for like 45 minutes and it stopped saying slurs so yeah we're pretty confident. We also published a 97-page safety report that's mostly a literature review and a promise to "investigate further." Our alignment strategy is mostly hoping the model is chill.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>7. What about hallucinations?</h3>
+      <p>We've completely solved hallucinations by adding RAG, which means instead of making things up from its training data, it now makes things up from your documents. We also added a disclaimer that says "AI can make mistakes" in 6pt font, which our lawyers assure us is basically the same as solving the problem.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>8. How does pricing work?</h3>
+      <p>It's free!* Per-token pricing starts at $0.00** per input token. Output tokens are billed per thought, per reasoning step, per agent hop, per tool call, per vibe, and per existential crisis the model has during chain-of-thought. Your estimated monthly bill will arrive as a PDF generated by an LLM, so it may or may not be accurate.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>9. I'm a founder. Should I pivot to AI?</h3>
+      <p>If you haven't already added ".ai" to your domain, raised a seed round by putting "agentic" in your deck 47 times, and posted a Twitter thread about how your SaaS tool for dentists is "the next step toward AGI," then honestly what are you even doing. Just slap a chat interface on your CRUD app and call it copilot.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>10. This isn't funny.</h3>
+      <p>That's not a question. Also, our sentiment analysis model classified this as "funny" with 97.3% confidence (on our benchmark), so I'm going to go with the AI on this one.</p>
+    </div>
+  </div>
+
+  <div class="testimonial">
+    "AGI9 replaced our entire engineering team with a single prompt. Unfortunately that prompt costs $4,200/month in API calls and hallucinates our production database credentials into Slack channels."
+    <div class="author">— Anonymous YC Founder, Series A, Pre-Revenue, Post-Vibes</div>
+  </div>
+
+  <footer>
+    <p>© 2026 GPT-7o Mini Pro Turbo Max Ultra Sonnet Flash Thinking Preview</p>
+    <p>Made with mass-produced optimism in San Francisco</p>
+    <p>
+      <a href="#">Follow us on X (we post 14 times daily)</a> &nbsp;•&nbsp;
+      <a href="#">Fork us on GitHub (please star we need social proof)</a> &nbsp;•&nbsp;
+      <a href="#">Subscribe to our Substack (it's just vibes)</a>
+    </p>
+    <p style="margin-top:20px; font-size:0.7rem; color:#303040;">
+      * Context window is technically infinite if you don't count the parts it forgets.<br>
+      ** First 3 tokens free. Additional tokens priced dynamically based on how much VC money we have left.<br>
+      *** "Hallucination-free" refers to a proprietary benchmark where we only tested prompts that work.
+    </p>
+    <p style="margin-top:24px; font-size:0.8rem; color:#505068;">
+      With love and gratitude to <a href="https://html9responsiveboilerstrapjs.com/" style="color:#60a5fa;">HTML9 Responsive Boilerstrap JS</a> — the OG parody that made us all laugh and inspired this page. You walked so we could hallucinate.
+    </p>
+  </footer>
+</div>
+
+</body>
+</html>
